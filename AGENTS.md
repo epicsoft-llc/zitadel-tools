@@ -64,6 +64,9 @@ green commit of the default branch that carries the entry. Until then the entry 
 fixed, and a correction goes into the next entry. A tag pipeline runs only `github-release`, which waits for the tag on
 GitHub and creates the release from that entry. Tags are protected, because `GITHUB_TOKEN` is a protected variable.
 
+On the default branch `DEP:image` and `SEC:image` then warn about updates and known vulnerabilities in the published images, see
+[image-check](https://gitlab.com/epicsoft-networks/ci/-/blob/main/image-check/README.md); justified exceptions go into `.image-check.json`.
+
 The `build` job resolves the newest upstream version once (`go list -m ...@latest`), so both platforms build the same
 one, and passes it as `ZITADEL_TOOLS_VERSION`. Each platform is built, loaded and smoke-tested before the
 multi-platform push, which reuses those layers from the builder cache. The `docker:dind` service runs with TLS, which

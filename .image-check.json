@@ -1,0 +1,6 @@
+{
+  "ignore": [
+    { "id": "CVE-2026-56855", "reason": "only in the SSH package of golang.org/x/crypto, zitadel-tools does not import it", "until": "2027-06-30" },
+    { "id": "CVE-2026-78662", "reason": "only in the SSH package of golang.org/x/crypto, zitadel-tools does not import it", "until": "2027-06-30" }
+  ]
+}
